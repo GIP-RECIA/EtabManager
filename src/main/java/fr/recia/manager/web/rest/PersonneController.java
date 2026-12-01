@@ -27,6 +27,7 @@ import fr.recia.manager.db.entities.structure.AStructure;
 import fr.recia.manager.db.enums.Etat;
 import fr.recia.manager.security.AppRole;
 import fr.recia.manager.security.AppUser;
+import fr.recia.manager.services.cache.CacheInvalidationService;
 import fr.recia.manager.services.db.AddPersonneService;
 import fr.recia.manager.services.db.FonctionService;
 import fr.recia.manager.services.db.PersonneService;
@@ -84,6 +85,8 @@ public class PersonneController {
     private AuditService auditService;
     @Autowired
     private AppProperties appProperties;
+    @Autowired
+    private CacheInvalidationService cacheInvalidationService;
 
     @GetMapping
     public ResponseEntity<List<SearchedPersonneDto>> searchPersonne(@AuthenticationPrincipal AppUser principal,
@@ -206,6 +209,31 @@ public class PersonneController {
         if (canRead) {
             PersonneDetailDto personneDetailDto = personneService.getFullPersonne(id, personne, showUid, allowedSiren);
             return new ResponseEntity<>(personneDetailDto, HttpStatus.OK);
+        } else {
+            log.warn("User {} is not authorized to view person {}", principal.getUsername(), id);
+            return new ResponseEntity<>(HttpStatus.FORBIDDEN);
+        }
+    }
+
+    @GetMapping(value = "/{id}/refresh")
+    public ResponseEntity<Void> refreshCacheForPersonne(@AuthenticationPrincipal AppUser principal, @PathVariable Long id) {
+        APersonne personne = personneService.getPersonne(id);
+        if (personne == null) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        // Vérifier qu'on a les droits de voir la personne = que sur une des structures dans laquelle est la personne on a les droits de visualisation
+        Set<String> allowedSiren = principal.getRightsForEtabs().get(AppRole.READ_GLC);
+        boolean canRead = false;
+        // ok pour cette boucle for car quand la personne est cachée on ne va pas recharger la liste des structures dans la base
+        for (AStructure aStructure : personne.getListeStructures()) {
+            if (allowedSiren.contains(aStructure.getSiren())) {
+                canRead = true;
+                break;
+            }
+        }
+        if (canRead) {
+            cacheInvalidationService.evictPersonne(id);
+            return new ResponseEntity<>(HttpStatus.OK);
         } else {
             log.warn("User {} is not authorized to view person {}", principal.getUsername(), id);
             return new ResponseEntity<>(HttpStatus.FORBIDDEN);
