@@ -273,7 +273,7 @@
       <plugin>
         <groupId>io.gatling</groupId>
         <artifactId>gatling-maven-plugin</artifactId>
-        <version>4.21.12</version>
+        <version>4.22.3</version>
         <configuration>
           <configFolder>src/test/gatling/conf</configFolder>
           <dataFolder>src/test/gatling/data</dataFolder>
