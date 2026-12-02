@@ -55,7 +55,6 @@ public class PersonneDetailDto {
     private LocalDate dateNaissance;
     private String email;
     private String givenName;
-    private String patronyme;
     private String sn;
     private String uid;
     private String password;
@@ -84,7 +83,6 @@ public class PersonneDetailDto {
         this.dateNaissance = aPersonne.getDateNaissance();
         this.email = aPersonne.getEmail();
         this.givenName = aPersonne.getGivenName();
-        this.patronyme = aPersonne.getPatronyme();
         this.sn = aPersonne.getSn();
         this.guichet = APersonneUtils.getGuichet(aPersonne, loginOfficeProperties);
         if (showUid) {

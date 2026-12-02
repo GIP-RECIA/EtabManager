@@ -50,7 +50,7 @@ const { t } = useI18n()
             {{ t('page.user.info.identity.lastName') }}
           </h4>
           <SafeEmptyData
-            :value="user?.patronyme"
+            :value="user?.sn"
           />
         </li>
         <li>
