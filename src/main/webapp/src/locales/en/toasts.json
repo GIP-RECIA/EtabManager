@@ -28,6 +28,10 @@
       "success": "Users unlocked",
       "error": "Unable to unlock the users"
     },
+    "refreshUser": {
+      "success": "User refresh",
+      "error": "Unable to refresh the user"
+    },
     "additional": {
       "success": {
         "save": "Changes successfully applied",

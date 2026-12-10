@@ -28,6 +28,10 @@
       "success": "Utilisateurs débloqués avec succès",
       "error": "Impossible de débloquer les utilisateurs"
     },
+    "refreshUser": {
+      "success": "Utilisateur rafraîchi avec succès",
+      "error": "Impossible de rafraîchir l'utilisateur"
+    },
     "additional": {
       "success": {
         "save": "Modifications appliqués avec succès",

@@ -21,6 +21,7 @@
     "export": "Export",
     "reload": "Reload",
     "erase": "Erase",
-    "action": "Action | Actions"
+    "action": "Action | Actions",
+    "refresh": "Refresh"
   }
 }

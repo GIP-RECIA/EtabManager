@@ -33,6 +33,7 @@ import {
   forceDeleteUser,
   getUser,
   lockUser,
+  refreshUser,
   removeUserFunction,
   resetUser,
   searchUser,
@@ -92,9 +93,13 @@ function useDeleteUserMutation() {
       errorHandler(error, t('toast.deleteUser.error'))
     },
     onSettled(_data, _error, vars, context) {
-      queryCache.invalidateQueries({ key: ['user', vars] })
+      queryCache.invalidateQueries({
+        key: ['user', vars],
+      })
       context.oldUser?.listeStructures.forEach((structure) => {
-        queryCache.invalidateQueries({ key: ['structure', structure.id] })
+        queryCache.invalidateQueries({
+          key: ['structure', structure.id],
+        })
       })
     },
   })
@@ -131,9 +136,13 @@ function useForceDeleteUserMutation() {
       errorHandler(error, t('toast.forceDeleteUser.error'))
     },
     onSettled(_data, _error, vars, context) {
-      queryCache.invalidateQueries({ key: ['user', vars] })
+      queryCache.invalidateQueries({
+        key: ['user', vars],
+      })
       context.oldUser?.listeStructures.forEach((structure) => {
-        queryCache.invalidateQueries({ key: ['structure', structure.id] })
+        queryCache.invalidateQueries({
+          key: ['structure', structure.id],
+        })
       })
     },
   })
@@ -170,9 +179,13 @@ function useUndoDeleteUserMutation() {
       errorHandler(error, t('toast.undoDeleteUser.error'))
     },
     onSettled(_data, _error, vars, context) {
-      queryCache.invalidateQueries({ key: ['user', vars] })
+      queryCache.invalidateQueries({
+        key: ['user', vars],
+      })
       context.oldUser?.listeStructures.forEach((structure) => {
-        queryCache.invalidateQueries({ key: ['structure', structure.id] })
+        queryCache.invalidateQueries({
+          key: ['structure', structure.id],
+        })
       })
     },
   })
@@ -209,9 +222,13 @@ function useResetUserMutation() {
       errorHandler(error, t('toast.resetUser.error'))
     },
     onSettled(_data, _error, vars, context) {
-      queryCache.invalidateQueries({ key: ['user', vars] })
+      queryCache.invalidateQueries({
+        key: ['user', vars],
+      })
       context.oldUser?.listeStructures.forEach((structure) => {
-        queryCache.invalidateQueries({ key: ['structure', structure.id] })
+        queryCache.invalidateQueries({
+          key: ['structure', structure.id],
+        })
       })
     },
   })
@@ -248,9 +265,13 @@ function useLockUserMutation() {
       errorHandler(error, t('toast.lockUser.error'))
     },
     onSettled(_data, _error, vars, context) {
-      queryCache.invalidateQueries({ key: ['user', vars] })
+      queryCache.invalidateQueries({
+        key: ['user', vars],
+      })
       context.oldUser?.listeStructures.forEach((structure) => {
-        queryCache.invalidateQueries({ key: ['structure', structure.id] })
+        queryCache.invalidateQueries({
+          key: ['structure', structure.id],
+        })
       })
     },
   })
@@ -287,9 +308,13 @@ function useUnlockUserMutation() {
       errorHandler(error, t('toast.unlockUser.error'))
     },
     onSettled(_data, _error, vars, context) {
-      queryCache.invalidateQueries({ key: ['user', vars] })
+      queryCache.invalidateQueries({
+        key: ['user', vars],
+      })
       context.oldUser?.listeStructures.forEach((structure) => {
-        queryCache.invalidateQueries({ key: ['structure', structure.id] })
+        queryCache.invalidateQueries({
+          key: ['structure', structure.id],
+        })
       })
     },
   })
@@ -312,9 +337,54 @@ function useUnlockUsersMutation() {
     },
     onSettled: (_data, _error, vars, _context) => {
       vars.forEach((userId) => {
-        queryCache.invalidateQueries({ key: ['user', userId] })
-        queryCache.invalidateQueries({ key: ['structure'] })
+        queryCache.invalidateQueries({
+          key: ['user', userId],
+        })
+        queryCache.invalidateQueries({
+          key: ['structure'],
+        })
       })
+    },
+  })
+}
+
+function useRefreshUserMutation() {
+  const queryCache = useQueryCache()
+
+  return useMutation({
+    mutation: refreshUser,
+    onMutate(vars, _context) {
+      const oldUser = queryCache.getQueryData<User>(['user', vars])
+
+      if (oldUser) {
+        const newData = oldUser
+        newData.etat = Etat.Valide
+
+        queryCache.setQueryData<User | undefined>(
+          ['user', vars],
+          newData,
+        )
+      }
+
+      return { oldUser }
+    },
+    onSuccess(_data, vars, context) {
+      toast.success(
+        t('toast.refreshUser.success'),
+        {
+        } as ToastContainerOptions,
+      )
+      queryCache.invalidateQueries({
+        key: ['user', vars],
+      })
+      context.oldUser?.listeStructures.forEach((structure) => {
+        queryCache.invalidateQueries({
+          key: ['structure', structure.id],
+        })
+      })
+    },
+    onError(error, _vars, _context) {
+      errorHandler(error, t('toast.refreshUser.error'))
     },
   })
 }
@@ -342,7 +412,9 @@ function useAddUserFunctionMutation() {
   return useMutation({
     mutation: addUserFunction,
     onSuccess(_data, vars, _context) {
-      queryCache.invalidateQueries({ key: ['structure', vars.structureId] })
+      queryCache.invalidateQueries({
+        key: ['structure', vars.structureId],
+      })
       toast.success(
         t(`toast.additional.success.${vars.requiredAction}`),
         {
@@ -353,7 +425,9 @@ function useAddUserFunctionMutation() {
       errorHandler(error, t(`toast.additional.error.${vars.requiredAction}`))
     },
     onSettled: (_data, _error, vars, _context) => {
-      queryCache.invalidateQueries({ key: ['user', vars.id] })
+      queryCache.invalidateQueries({
+        key: ['user', vars.id],
+      })
     },
   })
 }
@@ -364,7 +438,9 @@ function useRemoveUserFunctionMutation() {
   return useMutation({
     mutation: removeUserFunction,
     onSuccess(_data, vars, _context) {
-      queryCache.invalidateQueries({ key: ['structure', vars.structureId] })
+      queryCache.invalidateQueries({
+        key: ['structure', vars.structureId],
+      })
       const key = vars.requiredAction === 'save'
         ? 'delete'
         : vars.requiredAction
@@ -381,7 +457,9 @@ function useRemoveUserFunctionMutation() {
       errorHandler(error, t(`toast.additional.error.${key}`))
     },
     onSettled: (_data, _error, vars, _context) => {
-      queryCache.invalidateQueries({ key: ['user', vars.id] })
+      queryCache.invalidateQueries({
+        key: ['user', vars.id],
+      })
     },
   })
 }
@@ -391,6 +469,7 @@ export {
   useDeleteUserMutation,
   useForceDeleteUserMutation,
   useLockUserMutation,
+  useRefreshUserMutation,
   useRemoveUserFunctionMutation,
   useResetUserMutation,
   useSearchUserQuery,

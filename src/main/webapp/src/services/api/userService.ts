@@ -92,6 +92,14 @@ async function unlockUsers(ids: number[]) {
   ).status === 200
 }
 
+async function refreshUser(id: number) {
+  return (
+    await axios.get<void>(
+      `/api/personne/${id}/refresh`,
+    )
+  ).status === 200
+}
+
 async function searchUser(
   name: string,
   params?: {
@@ -172,6 +180,7 @@ export {
   forceDeleteUser,
   getUser,
   lockUser,
+  refreshUser,
   removeUserFunction,
   resetUser,
   searchUser,

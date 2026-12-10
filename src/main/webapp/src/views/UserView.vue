@@ -28,6 +28,7 @@ import {
   faLock,
   faLockOpen,
   faRotateLeft,
+  faRotateRight,
   faTrashCan,
 
 } from '@fortawesome/free-solid-svg-icons'
@@ -49,6 +50,7 @@ import {
   useDeleteUserMutation,
   useForceDeleteUserMutation,
   useLockUserMutation,
+  useRefreshUserMutation,
   useResetUserMutation,
   useUndoDeleteUserMutation,
   useUnlockUserMutation,
@@ -163,6 +165,7 @@ enum Actions {
   FORCE_DELETE,
   UNDO_DELETE,
   ATTACH,
+  REFRESH,
 }
 
 const availableActions = computed<{
@@ -227,6 +230,12 @@ const availableActions = computed<{
     })
   }
 
+  actions.push({
+    uid: Actions.REFRESH,
+    name: t('button.refresh'),
+    icon: faRotateRight,
+  })
+
   return actions
 })
 
@@ -252,6 +261,10 @@ const {
 const {
   mutate: forceDelete,
 } = useForceDeleteUserMutation()
+
+const {
+  mutate: refresh,
+} = useRefreshUserMutation()
 
 function onAction(uid: string | number): void {
   if (!user.value)
@@ -283,6 +296,10 @@ function onAction(uid: string | number): void {
 
     case Actions.ATTACH:
       onAttach()
+      break
+
+    case Actions.REFRESH:
+      refresh(id)
       break
 
     default:
