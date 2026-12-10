@@ -65,7 +65,9 @@ const { t } = useI18n()
 /* Filters */
 
 const states = computed<Etat[]>(() => (
-  [...new Set(props.structure?.incertains.map(account => account.personne.etat))]
+  [
+    ...new Set(props.structure?.incertains.map(account => account.personne.etat)),
+  ]
 ))
 
 const activeFilters = ref<{ id: string, checked: string[] }[]>([])
@@ -152,7 +154,13 @@ const filteredAccounts = computed<Incertain[]>(() => {
 
     switch (id) {
       case 'mandatory':
-        result = result.filter(user => checked.includes(user.incertains.some(x => x.obligatoire) ? 'yes' : 'no'))
+        result = result.filter(
+          user => checked.includes(
+            user.incertains.some(x => x.obligatoire)
+              ? 'yes'
+              : 'no',
+          ),
+        )
         break
       case 'state':
         result = result.filter(user => checked.includes(user.personne.etat))
@@ -254,7 +262,9 @@ function renderActions(row: Row<typeof features, Incertain>) {
               h(FontAwesomeIcon, {
                 icon: faAngleDown,
                 style: {
-                  rotate: row.getIsExpanded() ? '180deg' : undefined,
+                  rotate: row.getIsExpanded()
+                    ? '180deg'
+                    : undefined,
                 },
               }),
             ],

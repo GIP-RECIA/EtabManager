@@ -87,7 +87,9 @@ const breakpoints = useBreakpoints({
 /* Filters */
 
 const categoriesPersonne = computed<CategoriePersonne[]>(() => (
-  [...new Set(props.structure?.personnes.map(user => user.categoriePersonne))]
+  [
+    ...new Set(props.structure?.personnes.map(user => user.categoriePersonne)),
+  ]
 ))
 
 const sameSource = computed<boolean>(() => {
@@ -99,7 +101,9 @@ const sameSource = computed<boolean>(() => {
 })
 
 const states = computed<Etat[]>(() => (
-  [...new Set(props.structure?.personnes.map(account => account.etat))]
+  [
+    ...new Set(props.structure?.personnes.map(account => account.etat)),
+  ]
 ))
 
 const activeFilters = ref<{ id: string, checked: string[] }[]>([])
@@ -339,7 +343,9 @@ function renderActions(row: Row<typeof features, AccountUser>) {
               h(FontAwesomeIcon, {
                 icon: faAngleDown,
                 style: {
-                  rotate: row.getIsExpanded() ? '180deg' : undefined,
+                  rotate: row.getIsExpanded()
+                    ? '180deg'
+                    : undefined,
                 },
               }),
             ],

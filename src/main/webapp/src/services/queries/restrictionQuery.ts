@@ -40,7 +40,9 @@ function useSaveRestrictionsMutation() {
       )
     },
     onError: (_error, vars, _context) => {
-      queryCache.invalidateQueries({ key: ['restrictions', vars.id] })
+      queryCache.invalidateQueries({
+        key: ['restrictions', vars.id],
+      })
     },
   })
 }

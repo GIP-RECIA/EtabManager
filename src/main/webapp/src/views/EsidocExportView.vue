@@ -80,15 +80,30 @@ async function exportToEsidoc(): Promise<void> {
 
   if (exportResponse.value.data) {
     exportResponse.value.data.exceptionUais.forEach((uai) => {
-      toast.error(t('page.esidocexports.message.export-exception', { etab: uaiToName(uai) }), { autoClose: false })
+      toast.error(
+        t('page.esidocexports.message.export-exception', {
+          etab: uaiToName(uai),
+        }),
+        { autoClose: false },
+      )
     })
 
     exportResponse.value.data.alreadyExportedUais.forEach((uai) => {
-      toast.warning(t('page.esidocexports.message.export-already-done', { etab: uaiToName(uai) }), { autoClose: false })
+      toast.warning(
+        t('page.esidocexports.message.export-already-done', {
+          etab: uaiToName(uai),
+        }),
+        { autoClose: false },
+      )
     })
 
     exportResponse.value.data.successfulUais.forEach((uai) => {
-      toast.success(t('page.esidocexports.message.success', { etab: uaiToName(uai) }), { autoClose: false })
+      toast.success(
+        t('page.esidocexports.message.success', {
+          etab: uaiToName(uai),
+        }),
+        { autoClose: false },
+      )
     })
   }
 }

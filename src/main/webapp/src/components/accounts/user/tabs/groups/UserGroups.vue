@@ -41,8 +41,14 @@ const groups = computed<Map<string, any>>(() => {
 
     filteredSplit.forEach((key, index) => {
       const isLast = index === filteredSplit.length - 1
-      if (!current.has(key))
-        current.set(key, isLast ? group : new Map())
+      if (!current.has(key)) {
+        current.set(
+          key,
+          isLast
+            ? group
+            : new Map(),
+        )
+      }
 
       current = current.get(key)
     })

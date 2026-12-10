@@ -149,7 +149,9 @@ function save(): void {
     return
 
   const clearEmpty = (date: string | null): string | null => {
-    return date && date.trim().length > 1 ? date : null
+    return date && date.trim().length > 1
+      ? date
+      : null
   }
 
   const body = {

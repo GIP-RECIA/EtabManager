@@ -80,7 +80,9 @@ function useUpdateRightMutation() {
       )
     },
     onError: (_error, vars, _context) => {
-      queryCache.invalidateQueries({ key: ['rights', vars.id] })
+      queryCache.invalidateQueries({
+        key: ['rights', vars.id],
+      })
     },
   })
 }

@@ -56,10 +56,16 @@ function alphaSort(a: string, b: string, order: 'asc' | 'desc'): 0 | 1 | -1 {
   if (normalizedA === normalizedB)
     return 0
 
-  if (order === 'asc')
-    return normalizedA > normalizedB ? 1 : -1
-  else
-    return normalizedA < normalizedB ? 1 : -1
+  if (order === 'asc') {
+    return normalizedA > normalizedB
+      ? 1
+      : -1
+  }
+  else {
+    return normalizedA < normalizedB
+      ? 1
+      : -1
+  }
 }
 
 export {
