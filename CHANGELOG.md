@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.8](https://github.com/GIP-RECIA/EtabManager/compare/0.2.7...0.2.8) (2026-12-10)
+
+### Features
+
+* **account:** add refresh user button ([7b8e6db](https://github.com/GIP-RECIA/EtabManager/commit/7b8e6dbfcec359cf5553aadedfa9e94846d56a4f))
+* ajout route refresh cache personne ([bfa2bbf](https://github.com/GIP-RECIA/EtabManager/commit/bfa2bbf9ac6046a298029c5a5aecf480a6a5dc1d))
+
+### Bug Fixes
+
+* uniformisation du nom de famille ([e30b847](https://github.com/GIP-RECIA/EtabManager/commit/e30b847a193998f8ffdc541fe9d41ab98049d296))
+
 ## [0.2.7](https://github.com/GIP-RECIA/EtabManager/compare/0.2.6...0.2.7) (2026-11-05)
 
 ### Features
