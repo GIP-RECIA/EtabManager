@@ -2073,31 +2073,31 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/store@npm:^0.11.2":
+"@tanstack/store@npm:^0.11.3":
   version: 0.11.3
   resolution: "@tanstack/store@npm:0.11.3"
   checksum: 10/fc9a7a0d2824cf56f0bbfcc15168f86e69505b4ef7f50b80a8fdd39b5ee23ef522dff9c9244fa6169f84ea3c3f9ad1466c7887df442dd3c44dbf5806ff945243
   languageName: node
   linkType: hard
 
-"@tanstack/table-core@npm:9.3.1":
-  version: 9.3.1
-  resolution: "@tanstack/table-core@npm:9.3.1"
+"@tanstack/table-core@npm:9.3.8":
+  version: 9.3.8
+  resolution: "@tanstack/table-core@npm:9.3.8"
   dependencies:
-    "@tanstack/store": "npm:^0.11.2"
-  checksum: 10/a2a8ba4fb5730a4ba0f147dec976f4eacd425270c55b0cf5fd8a2b32aba3504ca2efb54e2be3aaa5cb84c9b361c8dd51e17e5f7065b1bfc578d4ef4dbf6dcffd
+    "@tanstack/store": "npm:^0.11.3"
+  checksum: 10/ae77c6f81f6c40b1ec09f5f08f00e3a4512fda273af353a956c9040bcb1dae9dd00ad39a424a25f5a4528daa95a8bb820e697689d91bf773a52ad544b4e058f4
   languageName: node
   linkType: hard
 
-"@tanstack/vue-table@npm:^9.3.1":
-  version: 9.3.1
-  resolution: "@tanstack/vue-table@npm:9.3.1"
+"@tanstack/vue-table@npm:^9.3.8":
+  version: 9.3.8
+  resolution: "@tanstack/vue-table@npm:9.3.8"
   dependencies:
-    "@tanstack/store": "npm:^0.11.2"
-    "@tanstack/table-core": "npm:9.3.1"
+    "@tanstack/store": "npm:^0.11.3"
+    "@tanstack/table-core": "npm:9.3.8"
   peerDependencies:
     vue: ">=3.2"
-  checksum: 10/6600e0e58d8359a0d9512dd59f26ef9fb52c4a70a33b842ab37fc04b38925193d9047dca857e4d52e7fb3cfd3356475ebd1d730d6f093b3a39d75c82041eeb8e
+  checksum: 10/fb207de7f4053b219f3b0566335aefee387bcbbc8f5ccf7726f4b78f7757cace7f5954fc624349933ed34cd6a15680c4fe4d7767db5acb93ba32dd2c2bf48a4e
   languageName: node
   linkType: hard
 
@@ -4882,7 +4882,7 @@ __metadata:
     "@pinia/colada-devtools": "npm:^1.1.2"
     "@pinia/testing": "npm:^2.0.2"
     "@playwright/test": "npm:^1.65.1"
-    "@tanstack/vue-table": "npm:^9.3.1"
+    "@tanstack/vue-table": "npm:^9.3.8"
     "@tsconfig/node24": "npm:^24.0.6"
     "@types/jsdom": "npm:^30"
     "@types/lodash-es": "npm:^4"
